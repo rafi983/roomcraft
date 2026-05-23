@@ -287,7 +287,7 @@ a {
   left: 0;
   bottom: 0;
   display: flex;
-  transform: translateX(-100%);
+  transform: none;
 }
 
 .slider-controls button {
@@ -333,6 +333,25 @@ a {
   line-height: 1.48;
 }
 
+@media (min-width: 901px) and (max-height: 680px) {
+  .hero-content {
+    padding: 2.5rem 3.25rem 6.5rem;
+  }
+
+  .main-header {
+    padding: 2.2rem 2rem;
+  }
+
+  .copy-block {
+    margin-top: 4rem;
+    max-width: 440px;
+  }
+
+  .copy-block p {
+    margin: 1.1rem 0 1.3rem;
+  }
+}
+
 @media (max-width: 1100px) {
   .hero-content {
     padding: 4rem 3rem;
@@ -354,16 +373,54 @@ a {
   }
 }
 
-@media (max-width: 900px) {
+@media (min-width: 901px) and (max-width: 1100px) and (max-height: 680px) {
+  .hero-content {
+    padding: 1.8rem 2.1rem 6rem;
+  }
+
+  .main-header {
+    padding: 1.8rem 1.5rem;
+    gap: 1.8rem;
+  }
+
+  .copy-block {
+    margin-top: 3rem;
+    max-width: 350px;
+  }
+
+  .copy-block h1 {
+    font-size: clamp(1.75rem, 2.3vw, 2.25rem);
+  }
+
+  .copy-block p {
+    margin: 0.95rem 0 1rem;
+    font-size: 0.92rem;
+    line-height: 1.34;
+  }
+
+  .shop-link {
+    letter-spacing: 0.5rem;
+  }
+
+  .slider-controls button {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+@media (max-width: 900px), (min-width: 901px) and (max-width: 1100px) and (orientation: portrait) {
   .hero {
     grid-template-columns: 1fr;
   }
 
   .hero-content {
+    position: relative;
     padding: 1rem 2rem 4rem;
   }
 
   .main-header {
+    position: fixed;
+    top: 0;
     width: 100%;
     left: 0;
     justify-content: center;
@@ -389,19 +446,29 @@ a {
 
   .menu-toggle {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
     position: absolute;
     left: 1.5rem;
     top: 3rem;
     z-index: 20;
   }
 
+  .menu-toggle img {
+    display: block;
+  }
+
   .main-nav {
+    display: none;
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    padding: 3rem 1.5rem 2rem 6rem;
-    justify-content: flex-end;
+    padding: 5.5rem 1.5rem 2rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 1rem;
     background: var(--white);
     transform: translateY(-100%);
     opacity: 0;
@@ -410,6 +477,7 @@ a {
   }
 
   .main-nav.open {
+    display: flex;
     transform: translateY(0);
     opacity: 1;
     pointer-events: auto;
@@ -431,6 +499,8 @@ a {
   }
 
   .slider-controls {
+    top: 0;
+    bottom: auto;
     right: 0;
     left: auto;
     transform: translateY(-100%);
